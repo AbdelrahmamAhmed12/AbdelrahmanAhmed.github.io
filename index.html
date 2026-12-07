@@ -124,8 +124,11 @@ table.exp td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;co
 .skills div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .skills div:first-child{border-top:3px solid var(--ink)}
 .skills b{font-weight:600}
-.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.posts div{border-top:3px solid var(--slate);padding-top:12px}
+.posts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.posts a{display:flex;flex-direction:column;border-top:3px solid var(--slate);padding-top:12px;text-decoration:none;transition:border-color .2s}
+.posts a:hover{border-color:var(--red)}
+.posts a:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+.posts .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--slate)}
 .posts h3{font-size:18px;margin-bottom:6px}
 .posts p{font-size:14.5px;color:var(--mute)}
 footer{background:light-dark(#121212,#070d10);color:#f2f4f5}
@@ -139,7 +142,7 @@ footer dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0
 footer dt{opacity:.7}
 footer dd{margin:0;font-weight:500;overflow-wrap:anywhere;text-align:right}
 footer .small{opacity:.6;font-size:13px;margin-top:28px}
-@media(max-width:900px){.hero,.lead,.split,footer .grid{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.case:nth-child(3n+1){padding-left:22px;border-left:1px solid var(--rule)}.case:nth-child(2n+1){padding-left:0;border-left:0}.how,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.how div:nth-child(3){padding-left:0;border-left:0}.pins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero,.lead,.split,footer .grid{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.case:nth-child(3n+1){padding-left:22px;border-left:1px solid var(--rule)}.case:nth-child(2n+1){padding-left:0;border-left:0}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.posts{grid-template-columns:repeat(3,minmax(0,1fr))}.how div:nth-child(3){padding-left:0;border-left:0}.pins{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.lane .bar{white-space:normal}.bar b{line-height:1.1}.lane .bar.part{overflow:visible}.lane .bar.part b{position:absolute;right:calc(100% + 8px);white-space:nowrap}.cases,.oss,.how,.posts,.pins{grid-template-columns:minmax(0,1fr)}.case,.case+.case,.how div,.how div+div{padding-left:0;border-left:0;padding-right:0}.lane .bar i{display:none}.lane .bar{padding:0 6px}.bar b{font-size:12.5px}.years span:nth-child(even){display:none}.skills div{grid-template-columns:minmax(0,1fr);gap:2px}nav .links{gap:14px;font-size:14px}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -287,10 +290,11 @@ $middleware->prependToPriorityList(
 <section class="band rule"><div class="wrap">
 <div class="lead"><h2>Writing</h2><p>Short technical notes I post on LinkedIn about problems I've hit in real Laravel systems. <a href="https://www.linkedin.com/in/abdo-hassanin-731a1b1bb/recent-activity/all/" style="color:var(--slate);font-weight:600">Read them on LinkedIn →</a></p></div>
 <div class="posts">
-<div><h3>Tenant scope before route binding</h3><p>Why a global scope alone can still load another tenant's model.</p></div>
-<div><h3>RAG with pgvector in Laravel</h3><p>Semantic search inside Postgres, without a separate vector database.</p></div>
-<div><h3>Dispatch after commit</h3><p>The queued job that ran before its order existed, and the one-line fix.</p></div>
-<div><h3>Gapless invoice numbers</h3><p>Why auto-increment isn't enough, and a lock that is.</p></div>
+<a href="https://lnkd.in/p/eCPJw5a3" target="_blank" rel="noopener"><h3>Lead assignment isn't simple</h3><p>Why "give it to whoever is free" breaks, and least-loaded vs seniority-based strategies.</p><span class="more">Read on LinkedIn →</span></a>
+<a href="https://lnkd.in/p/e96MJJmP" target="_blank" rel="noopener"><h3>Tenant scope before route binding</h3><p>The multi-tenancy bug tests usually miss: why a global scope alone can still load another tenant's model.</p><span class="more">Read on LinkedIn →</span></a>
+<a href="https://lnkd.in/p/e-yWx2sy" target="_blank" rel="noopener"><h3>RAG with pgvector in Laravel</h3><p>A multi-tenant pgvector gotcha most tutorials skip, with semantic search inside Postgres.</p><span class="more">Read on LinkedIn →</span></a>
+<a href="https://lnkd.in/p/eQ7Ypbdn" target="_blank" rel="noopener"><h3>Dispatch after commit</h3><p>The queued job that ran before its data was saved, and only showed up in production.</p><span class="more">Read on LinkedIn →</span></a>
+<a href="https://lnkd.in/p/eCcABPHf" target="_blank" rel="noopener"><h3>Gapless journal numbers</h3><p>Why auto-increment isn't enough for accounting entries, and a lock that is.</p><span class="more">Read on LinkedIn →</span></a>
 </div>
 </div></section>
 
@@ -330,7 +334,7 @@ track.innerHTML=`<div class="years">${years.join('')}</div>`+lanes.map((l,i)=>`<
 const root=document.documentElement;
 const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!calm&&'IntersectionObserver' in window){
-document.querySelectorAll('.lead,.case,.repo,.how>div,.exp,.skills,.posts>div,footer .grid').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=((i%3)*0.1)+'s'});
+document.querySelectorAll('.lead,.case,.repo,.how>div,.exp,.skills,.posts>a,footer .grid').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=((i%3)*0.1)+'s'});
 root.classList.add('anim');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal,.tl').forEach(el=>io.observe(el));
