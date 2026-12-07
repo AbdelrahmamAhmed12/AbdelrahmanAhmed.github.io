@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Abdelrahman Ahmed — Software Developer</title>
-    <meta name="description" content="Portfolio of Abdelrahman Ahmed, software developer. Projects, skills, experience and contact." />
-    <meta property="og:title" content="Abdelrahman Ahmed — Software Developer" />
-    <meta property="og:description" content="Portfolio of Abdelrahman Ahmed: projects, skills, experience and contact." />
+    <title>Abdelrahman Ahmed — Senior Laravel Developer</title>
+    <meta name="description" content="Abdelrahman Ahmed, Senior Laravel Developer. Eight years building ERP, CRM, logistics and multi-tenant SaaS platforms for Egypt and the Gulf." />
+    <meta property="og:title" content="Abdelrahman Ahmed — Senior Laravel Developer" />
+    <meta property="og:description" content="ERP, CRM, logistics and multi-tenant SaaS platforms built with Laravel, Vue and PostgreSQL." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://abdelrahmamahmed12.github.io/" />
     <meta name="theme-color" content="#0b0d12" />
@@ -29,8 +29,9 @@
         <a href="#top" class="brand"><span class="brand-mark" id="brand-mark">A</span><span id="brand-name"></span></a>
         <nav class="nav-links" id="nav-links" aria-label="Primary">
           <a href="#about">About</a>
-          <a href="#skills">Skills</a>
           <a href="#projects">Work</a>
+          <a href="#code">Open source</a>
+          <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -55,6 +56,7 @@
             <span class="status" id="status"><span class="dot"></span><span id="status-text"></span></span>
             <h1 id="hero-name"></h1>
             <p class="hero-role" id="hero-role"></p>
+            <p class="headline" id="hero-headline"></p>
             <p class="lead" id="hero-tagline"></p>
             <div class="hero-cta">
               <a class="btn primary" href="#projects">View selected work <span aria-hidden="true">→</span></a>
@@ -73,27 +75,37 @@
       <section id="about" class="section">
         <div class="container split">
           <header class="section-head"><span class="num">01</span><h2>About</h2></header>
-          <div class="about" id="about-text"></div>
+          <div>
+            <div class="about" id="about-text"></div>
+            <div class="principles" id="principles"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section alt">
+        <div class="container">
+          <header class="section-head row"><span class="num">02</span><h2>Selected work</h2><p class="section-note">Most of this is private client code, so here is what each system does and what I was responsible for.</p></header>
+          <div class="projects" id="projects-list"></div>
+        </div>
+      </section>
+
+      <section id="code" class="section">
+        <div class="container">
+          <header class="section-head row"><span class="num">03</span><h2>Open source</h2><p class="section-note">Two small, complete Laravel 13 projects that show how I structure a backend: thin controllers, rules in services, and tests around money and state.</p></header>
+          <div class="repos" id="repos"></div>
         </div>
       </section>
 
       <section id="skills" class="section alt">
         <div class="container split">
-          <header class="section-head"><span class="num">02</span><h2>Skills</h2></header>
+          <header class="section-head"><span class="num">04</span><h2>Skills</h2></header>
           <div class="skills" id="skills-list"></div>
         </div>
       </section>
 
-      <section id="projects" class="section">
-        <div class="container">
-          <header class="section-head row"><span class="num">03</span><h2>Selected work</h2></header>
-          <div class="projects" id="projects-list"></div>
-        </div>
-      </section>
-
-      <section id="experience" class="section alt">
+      <section id="experience" class="section">
         <div class="container split">
-          <header class="section-head"><span class="num">04</span><h2>Experience</h2></header>
+          <header class="section-head"><span class="num">05</span><h2>Experience</h2></header>
           <ol class="timeline" id="experience-list"></ol>
         </div>
       </section>
@@ -101,9 +113,9 @@
       <section id="contact" class="section">
         <div class="container">
           <div class="contact-card">
-            <span class="num">05 — Contact</span>
-            <h2>Let's build something great together.</h2>
-            <p class="lead">I'm open to full-time roles, freelance projects and collaborations. The fastest way to reach me is by email.</p>
+            <span class="num">06 — Contact</span>
+            <h2>Need a backend that has to be right?</h2>
+            <p class="lead" id="contact-lead">I'm open to remote, relocation and on-site roles, with a 7-day notice period. The fastest way to reach me is by email.</p>
             <div class="contact-actions">
               <a class="btn primary lg" id="contact-email"></a>
               <button class="btn lg" id="copy-email" type="button">Copy email</button>

@@ -50,6 +50,8 @@
   $("hero-name").textContent = d.name;
   $("hero-role").textContent = d.role;
   $("hero-tagline").textContent = d.tagline;
+  if (d.headline) $("hero-headline").textContent = d.headline;
+  else $("hero-headline").remove();
   if (d.available) $("status-text").textContent = d.availableText;
   else $("status").remove();
   if (d.cv) {
@@ -82,6 +84,53 @@
 
   // About
   d.about.forEach((p) => $("about-text").appendChild(el("p", null, p)));
+  (d.principles || []).forEach((x) => {
+    const box = el("div", "principle");
+    box.appendChild(el("h3", null, x.title));
+    box.appendChild(el("p", null, x.text));
+    $("principles").appendChild(box);
+  });
+
+  // Open source
+  if (!d.openSource || !d.openSource.length) {
+    $("code").remove();
+    document.querySelector('.nav-links a[href="#code"]').remove();
+  } else {
+    d.openSource.forEach((r) => {
+      const card = el("article", "repo");
+      const head = el("div", "repo-head");
+      const titleBox = el("div");
+      titleBox.appendChild(el("h3", null, r.title));
+      titleBox.appendChild(el("p", "repo-sub", r.subtitle));
+      head.appendChild(titleBox);
+      if (r.badge) head.appendChild(el("span", "badge", r.badge));
+      card.appendChild(head);
+      card.appendChild(el("p", "repo-desc", r.description));
+      const dl = el("dl", "highlights");
+      (r.highlights || []).forEach(([k, v]) => {
+        const row = el("div");
+        row.appendChild(el("dt", null, k));
+        row.appendChild(el("dd", null, v));
+        dl.appendChild(row);
+      });
+      card.appendChild(dl);
+      if (r.code) {
+        const pre = el("pre");
+        pre.appendChild(el("code", null, r.code));
+        card.appendChild(pre);
+      }
+      if (r.url) {
+        const a = el("a", "text-link");
+        a.href = r.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = `${ICONS.github}<span></span>${ICONS.arrow}`;
+        a.querySelector("span").textContent = "View on GitHub";
+        card.appendChild(a);
+      }
+      $("repos").appendChild(card);
+    });
+  }
 
   // Skills
   Object.entries(d.skills).forEach(([group, items]) => {
@@ -97,15 +146,18 @@
   d.projects.forEach((p, i) => {
     const card = el("article", "project");
     const top = el("div", "project-top");
-    const ic = el("span", "project-icon");
-    ic.innerHTML = ICONS.code;
-    top.appendChild(ic);
+    top.appendChild(el("span", "project-cat", p.category || ""));
     top.appendChild(el("span", "project-num", String(i + 1).padStart(2, "0")));
     card.appendChild(top);
     card.appendChild(el("h3", null, p.title));
     card.appendChild(el("p", null, p.description));
+    if (p.points && p.points.length) {
+      const ul = el("ul", "points");
+      p.points.forEach((x) => ul.appendChild(el("li", null, x)));
+      card.appendChild(ul);
+    }
     const tags = el("ul", "tags small");
-    (p.tags || []).forEach((t) => tags.appendChild(el("li", "tag", t)));
+    (p.stack || p.tags || []).forEach((t) => tags.appendChild(el("li", "tag", t)));
     card.appendChild(tags);
     const links = el("div", "project-links");
     [
@@ -121,7 +173,7 @@
       a.firstChild.textContent = label;
       links.appendChild(a);
     });
-    card.appendChild(links);
+    if (links.children.length) card.appendChild(links);
     $("projects-list").appendChild(card);
   });
 
